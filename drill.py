@@ -55,7 +55,7 @@ def normalize_answer(s: str) -> str:
     """
     s = s.lower()
     s = re.sub(r"\b(a|an|the)\b", " ", s)
-    s = "".join(ch for ch in s if ch not in string.punctuation)
+    s = s.translate(str.maketrans("", "", string.punctuation))
     s = " ".join(s.split())
     return s
     
